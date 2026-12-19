@@ -49,6 +49,7 @@ SECTIONS = [  # (path prefix, menu key, section label, section href)
     ('mindfulness', 'presence', 'Mindfulness in the Middle', '/mindfulness.html'),
     ('five-windows/', 'thought', 'Five Windows', '/five-windows/'),
     ('journal/', 'thought', 'Journal', '/journal/'),
+    ('stories/', 'thought', 'Journal', '/journal/'),
     ('letters/', 'letters', 'Letters', '/letters/'),
     ('media/', 'media', None, None),
 ]
