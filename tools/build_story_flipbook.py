@@ -71,10 +71,10 @@ STORIES = {
                 ('horizon.webp', 'Noa steps off the elevator onto a glass executive floor, holding her tablet tight', 'I. Horizon Doesn’t Rest', 'Another day cleaning up someone else’s mess.'),
                 ('conference.webp', 'Morning in a glass conference room: Gabriel at the head of the table on his phone, with Jenna, Camila and Noa', 'Posturing and Politics', 'There it is. The fake polite dagger.')]),
             ('If He Only Knew', 'Chapter two', 'If He Only Knew', [
-                ('drive.webp', 'Noa grips the steering wheel, lost in memory, as cherry blossoms blow past the windshield', 'II. If He Only Knew', 'Same pattern. Different room, same energy.'),
+                ('drive-memory.webp', 'Noa drives under cherry blossoms, lost in thought, while a faint memory hangs above her: an untouched dinner and Saint walking out the door', 'II. If He Only Knew', 'He’d slammed the door, leaving silence heavier than anger.'),
                 # bodi faces the pickup page; saint (a memory, at home) comes last so her outfits stay in order
                 ('bodi.webp', 'Bodi sings along in the passenger seat while Noa watches him, tender and bittersweet', 'Bodi', 'When the sun goes up, the moon comes down.', 1),
-                ('saint.webp', 'Noa stands in her kitchen at night, arms folded, beside an untouched steak dinner and an empty chair', 'Saint', 'He’d slammed the door, leaving silence heavier than anger.', 2)]),
+                ('saint.webp', 'Noa stands in her kitchen at night, arms folded, beside an untouched steak dinner and an empty chair', 'Saint', 'If he only knew.', 2)]),
             ('Serenity', 'Chapter three', 'Serenity Speaks', [
                 ('serenity.webp', 'Split scene: Noa smiling on the phone in her kitchen, Serenity laughing in a cocktail lounge', 'III. Serenity Speaks', 'It’s called growing up, not giving up.')]),
             ('Silenced', 'Chapter four', 'Silenced Notifications', [
