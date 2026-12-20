@@ -29,6 +29,7 @@ STORIES = {
         'published': '2025-12-11',
         'modified': '2026-12-19',
         'cover': ('cover.webp', 'An influencer filming in his bedroom while four glowing ghosts wait outside the window'),
+        'og_alt': 'The four ghosts of the story with the influencer and The Quiet Thread',
         # (h2 prefix in the essay, kicker, display title, [(image, alt, caption kicker, caption)])
         'chapters': [
             ('Prologue', 'Prologue', 'The Story Before the Story', [
@@ -50,6 +51,42 @@ STORIES = {
                 ('quiet-thread.webp', 'The Quiet Thread in a midnight-blue coat, seen from behind in a crowded dining room', 'The Quiet Thread', 'If you want to teach wealth, learn the histories of the people in the room with you.')]),
             ('AUTHOR', 'Author’s note', 'Author’s Note', [
                 ('story-continues.webp', 'An open book and the four ghosts’ objects on a golden thread', 'The story continues', '')]),
+        ],
+    },
+    'late-bloom': {
+        'source': 'journal/late-bloom.html',
+        'title': 'Late Bloom',
+        'dek': 'A short story about what still blooms',
+        'description': 'The illustrated edition of Late Bloom: Noa, a tired executive and single mom, a spring garden, '
+                       'and a hummingbird that shows up right when she chooses herself.',
+        'published': '2025-08-02',
+        'modified': '2026-12-19',
+        'cover': ('cover.webp', 'Noa kneels in her spring garden at dusk, looking up at a hummingbird by a blooming cherry tree'),
+        'og_alt': 'Noa in her garden at dusk with a hummingbird and cherry blossoms',
+        # Illustrations: prompts in OneDrive 09 - Creative Projects/Writing — The Cost of Care
+        'chapters': [
+            ('Opening Note', 'Before we begin', 'Opening Note', [
+                ('opening.webp', 'Dried roses beside a single fresh pink tulip on a dining table at night', 'Opening note', 'What are you still holding on to?')]),
+            ('Horizon', 'Chapter one', 'Horizon Doesn’t Rest', [
+                ('horizon.webp', 'Noa steps off the elevator onto a glass executive floor, holding her tablet tight', 'I. Horizon Doesn’t Rest', 'Another day cleaning up someone else’s mess.'),
+                ('conference.webp', 'Morning in a glass conference room: Gabriel at the head of the table on his phone, with Jenna, Camila and Noa', 'Posturing and Politics', 'There it is. The fake polite dagger.')]),
+            ('If He Only Knew', 'Chapter two', 'If He Only Knew', [
+                ('drive.webp', 'Noa grips the steering wheel, lost in memory, as cherry blossoms blow past the windshield', 'II. If He Only Knew', 'Same pattern. Different room, same energy.'),
+                ('saint.webp', 'Noa stands in her kitchen at night, arms folded, beside an untouched steak dinner and an empty chair', 'Saint', 'He’d slammed the door, leaving silence heavier than anger.'),
+                ('bodi.webp', 'Bodi sings along in the passenger seat while Noa watches him, tender and bittersweet', 'Bodi', 'When the sun goes up, the moon comes down.')]),
+            ('Serenity', 'Chapter three', 'Serenity Speaks', [
+                ('serenity.webp', 'Split scene: Noa smiling on the phone in her kitchen, Serenity laughing in a cocktail lounge', 'III. Serenity Speaks', 'It’s called growing up, not giving up.')]),
+            ('Silenced', 'Chapter four', 'Silenced Notifications', [
+                ('bath.webp', 'Noa rests in a candlelit lavender bath while her phone buzzes face-down and Sage sleeps on the mat', 'IV. Silenced Notifications', 'Horizon never rests. I’ll call them back in the morning.')]),
+            ('Morning', 'Chapter five', 'Morning Scramble', [
+                ('morning.webp', 'Sage licks Noa awake in a sunlit bedroom, too late in the morning', 'V. Morning Scramble', 'Inhale. Exhale. Then she was off again.')]),
+            ('Adonis', 'Chapter six', 'Adonis', [
+                ('adonis.webp', 'In a sunny café, Adonis hands Noa her bag and their fingers brush', 'VI. Adonis', 'We should catch up properly sometime.')]),
+            ('Garden', 'Chapter seven', 'Garden & Boundary', [
+                ('garden.webp', 'In her garden at dusk, Noa holds her phone with soil on her hands, tulips beside her', 'VII. Garden & Boundary', 'You’re still here. So am I.'),
+                ('mirror.webp', 'Noa, in her lavender jacket, smiles at her reflection in a hallway mirror, Sage at her feet', 'Late bloom', 'Maybe she was just a late bloom.')]),
+            ('AUTHOR', 'Author’s note', 'Author’s Note', [
+                ('continues.webp', 'An open book on garden soil with a dried rose, a fresh tulip, swim goggles, a car key and a hummingbird feather', 'The story continues', '')]),
         ],
     },
 }
@@ -74,7 +111,7 @@ def chapters_of(body):
     out = []
     for j in range(1, len(parts), 2):
         head = html.unescape(re.sub(r'<[^>]+>', '', parts[j])).strip()
-        blocks = re.findall(r'<blockquote\b.*?</blockquote>|<p\b.*?</p>', parts[j + 1], flags=re.S)
+        blocks = re.findall(r'<blockquote\b.*?</blockquote>|<p\b.*?</p>|<h3\b.*?</h3>', parts[j + 1], flags=re.S)
         out.append((head, [b.strip() for b in blocks]))
     return out
 
@@ -174,7 +211,7 @@ def build(slug):
 <meta property="og:image" content="{SITE}/media/stories/{slug}/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The four ghosts of the story with the influencer and The Quiet Thread" />
+<meta property="og:image:alt" content="{html.escape(st.get('og_alt', st['cover'][1]))}" />
 <meta property="article:published_time" content="{st['published']}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{t}: the illustrated story" />
