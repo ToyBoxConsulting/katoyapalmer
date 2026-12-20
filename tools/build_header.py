@@ -24,6 +24,7 @@ MENU = [
     ('thought', 'Thought', [
         ('Five Windows', 'The essay series on how systems hold, or fail', '/five-windows/'),
         ('Journal', 'Reflections, stories and commentary', '/journal/'),
+        ('Short Fiction', 'Illustrated short stories', '/stories/'),
         ('ToyBox Consulting', 'Operations for mission-driven organizations', 'https://www.toyboxconsulting.net/'),
     ], ('Everything I’ve written', '/read/')),
     ('taste', 'Taste', [
@@ -49,7 +50,7 @@ SECTIONS = [  # (path prefix, menu key, section label, section href)
     ('mindfulness', 'presence', 'Mindfulness in the Middle', '/mindfulness.html'),
     ('five-windows/', 'thought', 'Five Windows', '/five-windows/'),
     ('journal/', 'thought', 'Journal', '/journal/'),
-    ('stories/', 'thought', 'Journal', '/journal/'),
+    ('stories/', 'thought', 'Short Fiction', '/stories/'),
     ('letters/', 'letters', 'Letters', '/letters/'),
     ('media/', 'media', None, None),
 ]

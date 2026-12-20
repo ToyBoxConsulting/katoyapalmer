@@ -30,6 +30,11 @@ STORIES = {
         'modified': '2026-12-19',
         'cover': ('cover.webp', 'An influencer filming in his bedroom while four glowing ghosts wait outside the window'),
         'og_alt': 'The four ghosts of the story with the influencer and The Quiet Thread',
+        'substack': 'https://katoyapalmer.substack.com/p/the-illusion-of-the-level-up',
+        'genre': ['Short story', 'Speculative fiction', 'Ghost story', 'Holiday fiction'],
+        'keywords': ['influencer culture', 'social media', 'identity', 'ghosts', 'holiday haunting',
+                     'unintended consequences', 'illustrated short story'],
+        'card': 'A modern holiday haunting. Four ghosts visit an influencer, and The Quiet Thread was in the room all along.',
         # (h2 prefix in the essay, kicker, display title, [(image, alt, caption kicker, caption)])
         'chapters': [
             ('Prologue', 'Prologue', 'The Story Before the Story', [
@@ -63,6 +68,12 @@ STORIES = {
         'modified': '2026-12-19',
         'cover': ('cover.webp', 'Noa kneels in her spring garden at dusk, looking up at a hummingbird by a blooming cherry tree'),
         'og_alt': 'Noa in her garden at dusk with a hummingbird and cherry blossoms',
+        'substack': 'https://katoyapalmer.substack.com/p/late-bloom',
+        'genre': ['Short story', 'Literary fiction', 'Contemporary fiction', 'Women\u2019s fiction'],
+        'keywords': ['midlife', 'single motherhood', 'burnout', 'workplace politics', 'boundaries', 'self-worth',
+                     'second chances', 'gardening', 'hummingbird', 'illustrated short story'],
+        'characters': ['Noa', 'Bodi', 'Serenity', 'Saint', 'Adonis', 'Gabriel', 'Jenna', 'Camila Torres'],
+        'card': 'A tired executive and single mom, a spring garden, and the night she finally chooses herself.',
         # Illustrations: prompts in OneDrive 09 - Creative Projects/Writing — The Cost of Care
         'chapters': [
             ('Opening Note', 'Before we begin', 'Opening Note', [
@@ -144,6 +155,28 @@ def pic(slug, img, alt, kicker, caption, chapter):
             f'{cap}</figure>')
 
 
+COLLECTION = {"@type": "CreativeWorkSeries", "@id": f'{SITE}/stories/#collection',
+              "name": "Short Fiction by Katoya Palmer", "url": f'{SITE}/stories/'}
+AUTHOR = {"@type": "Person", "@id": f'{SITE}/#person', "name": "Katoya Raquell Palmer",
+          "alternateName": "Katoya Palmer", "url": f'{SITE}/'}
+
+
+def story_ld(slug, st, words=None, minutes=None):
+    url = f'{SITE}/stories/{slug}/'
+    ld = {"@context": "https://schema.org", "@type": "ShortStory", "@id": url + '#story',
+          "name": st['title'], "headline": st['title'], "description": st['description'], "url": url,
+          "image": f'{SITE}/media/stories/{slug}/og.jpg', "datePublished": st['published'],
+          "dateModified": st['modified'], "inLanguage": "en", "author": AUTHOR, "creator": AUTHOR,
+          "publisher": {"@id": f'{SITE}/#person'}, "isPartOf": COLLECTION,
+          "genre": st.get('genre', []), "keywords": ', '.join(st.get('keywords', [])),
+          "isAccessibleForFree": True,
+          "sameAs": [f'{SITE}/{st["source"]}'] + ([st['substack']] if st.get('substack') else [])}
+    if words: ld["wordCount"] = words
+    if minutes: ld["timeRequired"] = f'PT{minutes}M'
+    if st.get('characters'): ld["character"] = [{"@type": "Person", "name": c} for c in st['characters']]
+    return ld
+
+
 def build(slug):
     st = STORIES[slug]
     src, body = body_html(st['source'])
@@ -196,10 +229,11 @@ def build(slug):
     url = f'{SITE}/stories/{slug}/'
     essay_url = f'/{st["source"]}'
     minutes = math.ceil(words / 230)
-    ld = {"@context": "https://schema.org", "@type": "ShortStory", "name": st['title'], "headline": st['title'],
-          "description": st['description'], "url": url, "image": f'{SITE}/media/stories/{slug}/og.jpg',
-          "datePublished": st['published'], "dateModified": st['modified'], "inLanguage": "en",
-          "author": {"@type": "Person", "name": "Katoya Raquell Palmer", "url": f'{SITE}/'}}
+    ld = story_ld(slug, st, words, minutes)
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f'{SITE}/'},
+        {"@type": "ListItem", "position": 2, "name": "Short Fiction", "item": f'{SITE}/stories/'},
+        {"@type": "ListItem", "position": 3, "name": st['title'], "item": url}]}
     t = html.escape(st['title']); d = html.escape(st['description'])
     out = f'''<!DOCTYPE html>
 <html lang="en">
@@ -208,7 +242,7 @@ def build(slug):
 {csp}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{t}: the illustrated story | Katoya Palmer</title>
+<title>{t}: an illustrated short story by Katoya Palmer</title>
 <meta name="description" content="{d}" />
 <meta name="author" content="Katoya Raquell Palmer" />
 <meta name="robots" content="index, follow" />
@@ -224,6 +258,9 @@ def build(slug):
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="{html.escape(st.get('og_alt', st['cover'][1]))}" />
 <meta property="article:published_time" content="{st['published']}" />
+<meta property="article:author" content="Katoya Raquell Palmer" />
+<meta property="article:section" content="Short Fiction" />
+{''.join(f'<meta property="article:tag" content="{html.escape(g)}" />' + chr(10) for g in st.get('genre', []))}<meta name="keywords" content="{html.escape(', '.join(st.get('genre', []) + st.get('keywords', [])))}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{t}: the illustrated story" />
 <meta name="twitter:description" content="{d}" />
@@ -242,6 +279,9 @@ def build(slug):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False)}
 </script>
+<script type="application/ld+json">
+{json.dumps(crumbs, ensure_ascii=False)}
+</script>
 <link rel="stylesheet" href="/assets/kp-header.css" />
 <script src="/assets/kp-header.js" defer></script>
 </head>
@@ -251,7 +291,7 @@ def build(slug):
 <span id="main"></span>
 
 <header class="fb-intro">
-  <div class="lane">A Katoya Palmer story · Illustrated edition</div>
+  <div class="lane"><a href="/stories/">Short fiction</a> by Katoya Palmer · Illustrated edition</div>
   <h1>{t}</h1>
   <p>{html.escape(st['dek'])} · {minutes} min read</p>
 </header>
@@ -285,6 +325,89 @@ def build(slug):
     print(f'wrote {dest.relative_to(ROOT)}: {len(pages)} pages, {words} words')
 
 
+def build_index():
+    """The Short Fiction landing page at /stories/, built on the journal index page's skeleton."""
+    src = (ROOT / 'journal' / 'index.html').read_text(encoding='utf-8')
+    url = f'{SITE}/stories/'
+    title = 'Short Fiction by Katoya Palmer: Illustrated Short Stories'
+    desc = ('Illustrated short stories by Katoya Raquell Palmer, a writer in Bellevue, Washington: literary and '
+            'speculative fiction about midlife, work, love, family and the people we become.')
+    items = sorted(STORIES.items(), key=lambda kv: kv[1]['published'], reverse=True)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": url, "url": url, "name": title,
+          "description": desc, "inLanguage": "en", "author": AUTHOR, "isPartOf": {"@type": "WebSite", "name": "Katoya Palmer", "url": f'{SITE}/'},
+          "about": {"@type": "Thing", "name": "Short fiction"},
+          "mainEntity": dict(COLLECTION, **{"author": AUTHOR, "genre": ["Short story", "Literary fiction",
+                             "Speculative fiction"], "hasPart": [story_ld(k, v) for k, v in items]})}
+    ld["mainEntity"]["hasPart"] = [{kk: vv for kk, vv in x.items() if kk != '@context'} for x in ld["mainEntity"]["hasPart"]]
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f'{SITE}/'},
+        {"@type": "ListItem", "position": 2, "name": "Short Fiction", "item": url}]}
+    head_start = src.index('<title>'); head_end = src.index('<link rel="preconnect"')
+    meta = f'''<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}" />
+<meta name="author" content="Katoya Raquell Palmer" />
+<meta name="keywords" content="short stories, short fiction, illustrated short stories, literary fiction, speculative fiction, Katoya Palmer, Katoya Raquell Palmer" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="{url}" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Katoya Palmer" />
+<meta property="og:title" content="Short Fiction by Katoya Palmer" />
+<meta property="og:description" content="{html.escape(desc)}" />
+<meta property="og:url" content="{url}" />
+<meta property="og:image" content="{SITE}/media/stories/{items[0][0]}/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{html.escape(items[0][1].get('og_alt', items[0][1]['cover'][1]))}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Short Fiction by Katoya Palmer" />
+<meta name="twitter:description" content="{html.escape(desc)}" />
+<meta name="twitter:image" content="{SITE}/media/stories/{items[0][0]}/og.jpg" />
+'''
+    out = src[:head_start] + meta + src[head_end:]
+    a = out.index('<script type="application/ld+json">'); b = out.index('</script>', a) + len('</script>')
+    out = (out[:a] + '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False) + '\n</script>\n'
+           '<script type="application/ld+json">\n' + json.dumps(crumbs, ensure_ascii=False) + '\n</script>' + out[b:])
+    cards = []
+    for k, st in items:
+        d = st['published']
+        from datetime import date
+        nice = date.fromisoformat(d).strftime('%B %-d, %Y')
+        cards.append(f'''      <article class="j-card">
+        <a href="/stories/{k}/"><img src="/media/stories/{k}/{st['cover'][0]}" alt="{html.escape(st['cover'][1])}" loading="lazy" decoding="async" width="1080" height="1350" /></a>
+        <div>
+          <span class="j-tag">{html.escape(' · '.join(st.get('genre', ['Short story'])[1:3] or ['Short story']))}</span>
+          <h2><a href="/stories/{k}/">{html.escape(st['title'])}</a></h2>
+          <p>{html.escape(st.get('card', st['description']))}</p>
+          <div class="j-meta"><span class="d">{nice}</span><a href="/stories/{k}/">Read the illustrated story →</a> &nbsp; <a class="alt" href="/{st['source']}">Text only</a></div>
+        </div>
+      </article>''')
+    main = f'''<main id="main">
+<header class="j-hero">
+  <div class="wrap">
+    <div class="eyebrow">Short fiction</div>
+    <h1>Stories by <span class="foil">Katoya Palmer.</span></h1>
+    <p>Illustrated short stories by Katoya Raquell Palmer. Literary and speculative fiction about midlife, work, love, family and who we become when we finally choose ourselves. Each one is a flipbook you can page through, with a text-only version too.</p>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="j-list">
+{chr(10).join(cards)}
+    </div>
+  </div>
+</section>
+</main>'''
+    a = out.index('<main id="main">'); b = out.index('</main>') + len('</main>')
+    out = out[:a] + main + out[b:]
+    out = out.replace('<body data-track="home">', '<body data-track="stories">')
+    out = out.replace('</style>', '  .j-card h2 a{color:inherit;}\n  .j-meta a{color:var(--scarlet);}\n  .j-meta a.alt{color:var(--ink-soft);font-weight:600;}\n</style>', 1)
+    dest = ROOT / 'stories' / 'index.html'
+    dest.write_text(out, encoding='utf-8', newline='')
+    print(f'wrote {dest.relative_to(ROOT)}: {len(items)} stories')
+
+
 if __name__ == '__main__':
     for slug in (sys.argv[1:] or list(STORIES)):
         build(slug)
+    build_index()
