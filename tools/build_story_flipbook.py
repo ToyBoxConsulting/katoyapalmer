@@ -72,8 +72,9 @@ STORIES = {
                 ('conference.webp', 'Morning in a glass conference room: Gabriel at the head of the table on his phone, with Jenna, Camila and Noa', 'Posturing and Politics', 'There it is. The fake polite dagger.')]),
             ('If He Only Knew', 'Chapter two', 'If He Only Knew', [
                 ('drive.webp', 'Noa grips the steering wheel, lost in memory, as cherry blossoms blow past the windshield', 'II. If He Only Knew', 'Same pattern. Different room, same energy.'),
-                ('saint.webp', 'Noa stands in her kitchen at night, arms folded, beside an untouched steak dinner and an empty chair', 'Saint', 'He’d slammed the door, leaving silence heavier than anger.'),
-                ('bodi.webp', 'Bodi sings along in the passenger seat while Noa watches him, tender and bittersweet', 'Bodi', 'When the sun goes up, the moon comes down.')]),
+                # bodi faces the pickup page; saint (a memory, at home) comes last so her outfits stay in order
+                ('bodi.webp', 'Bodi sings along in the passenger seat while Noa watches him, tender and bittersweet', 'Bodi', 'When the sun goes up, the moon comes down.', 1),
+                ('saint.webp', 'Noa stands in her kitchen at night, arms folded, beside an untouched steak dinner and an empty chair', 'Saint', 'He’d slammed the door, leaving silence heavier than anger.', 2)]),
             ('Serenity', 'Chapter three', 'Serenity Speaks', [
                 ('serenity.webp', 'Split scene: Noa smiling on the phone in her kitchen, Serenity laughing in a cocktail lounge', 'III. Serenity Speaks', 'It’s called growing up, not giving up.')]),
             ('Silenced', 'Chapter four', 'Silenced Notifications', [
@@ -166,7 +167,17 @@ def build(slug):
             head = (f'<h2><span class="kicker">{html.escape(kicker)}</span>{html.escape(title)}</h2>' if k == 0 else '')
             texts.append(f'<section class="fb-pg text" data-chapter="{html.escape(title)}">{head}'
                          + ''.join(blks) + '</section>')
-        pics = [pic(slug, *im, chapter=title) for im in imgs]
+        # an image tuple may end with the index of the text page it should sit before (to face it)
+        placed = {im[4]: pic(slug, *im[:4], chapter=title) for im in imgs[1:] if len(im) > 4}
+        pics = [pic(slug, *im[:4], chapter=title) for im in imgs if len(im) == 4 or im is imgs[0]]
+        if placed:
+            seq = [pics[0]]
+            for k, t in enumerate(texts):
+                if k in placed: seq.append(placed.pop(k))
+                seq.append(t)
+            seq.extend(placed.values())
+            pages.extend(seq)
+            continue
         # first picture opens the chapter, the rest are spread evenly through its text
         seq = [pics[0]]
         rest = pics[1:]
