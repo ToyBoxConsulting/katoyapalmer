@@ -69,9 +69,10 @@ STORIES = {
                 ('opening.webp', 'Dried roses beside a single fresh pink tulip on a dining table at night', 'Opening note', 'What are you still holding on to?')]),
             ('Horizon', 'Chapter one', 'Horizon Doesn’t Rest', [
                 ('horizon.webp', 'Noa steps off the elevator onto a glass executive floor, holding her tablet tight', 'I. Horizon Doesn’t Rest', 'Another day cleaning up someone else’s mess.'),
-                ('conference.webp', 'A glass conference room: the CEO on his phone, Jenna sliding over a tablet, Noa calm, Camila nodding', 'Posturing and Politics', 'There it is. The fake polite dagger.')]),
+                ('conference.webp', 'Morning in a glass conference room: Gabriel at the head of the table on his phone, with Jenna, Camila and Noa', 'Posturing and Politics', 'There it is. The fake polite dagger.')]),
             ('If He Only Knew', 'Chapter two', 'If He Only Knew', [
                 ('drive.webp', 'Noa grips the steering wheel, lost in memory, as cherry blossoms blow past the windshield', 'II. If He Only Knew', 'Same pattern. Different room, same energy.'),
+                ('saint.webp', 'Noa stands in her kitchen at night, arms folded, beside an untouched steak dinner and an empty chair', 'Saint', 'He’d slammed the door, leaving silence heavier than anger.'),
                 ('bodi.webp', 'Bodi sings along in the passenger seat while Noa watches him, tender and bittersweet', 'Bodi', 'When the sun goes up, the moon comes down.')]),
             ('Serenity', 'Chapter three', 'Serenity Speaks', [
                 ('serenity.webp', 'Split scene: Noa smiling on the phone in her kitchen, Serenity laughing in a cocktail lounge', 'III. Serenity Speaks', 'It’s called growing up, not giving up.')]),
@@ -82,8 +83,8 @@ STORIES = {
             ('Adonis', 'Chapter six', 'Adonis', [
                 ('adonis.webp', 'In a sunny café, Adonis hands Noa her bag and their fingers brush', 'VI. Adonis', 'We should catch up properly sometime.')]),
             ('Garden', 'Chapter seven', 'Garden & Boundary', [
-                ('garden.webp', 'Noa holds her phone with soil on her hands as a hummingbird hovers at a blossom', 'VII. Garden & Boundary', 'You’re still here. So am I.'),
-                ('mirror.webp', 'Noa smiles at her reflection in a hallway mirror, Sage at her feet', 'Late bloom', 'Maybe she was just a late bloom.')]),
+                ('garden.webp', 'In her garden at dusk, Noa holds her phone with soil on her hands, tulips beside her', 'VII. Garden & Boundary', 'You’re still here. So am I.'),
+                ('mirror.webp', 'Noa, in her lavender jacket, smiles at her reflection in a hallway mirror, Sage at her feet', 'Late bloom', 'Maybe she was just a late bloom.')]),
             ('AUTHOR', 'Author’s note', 'Author’s Note', [
                 ('continues.webp', 'An open book on garden soil with a dried rose, a fresh tulip, swim goggles, a car key and a hummingbird feather', 'The story continues', '')]),
         ],
