@@ -127,7 +127,7 @@
   </url>
   <url>
     <loc>https://www.katoyapalmer.com/letters/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -162,7 +162,12 @@
   </url>
   <url>
     <loc>https://www.katoyapalmer.com/letters/2026-11-23-issue-07.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.katoyapalmer.com/letters/2026-12-30-issue-08.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -256,6 +261,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.katoyapalmer.com/stories/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.katoyapalmer.com/stories/late-bloom/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.katoyapalmer.com/stories/the-illusion-of-the-level-up/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.katoyapalmer.com/sznd.html</loc>
     <lastmod>2026-11-28</lastmod>
     <priority>0.8</priority>
@@ -263,11 +283,6 @@
   <url>
     <loc>https://www.katoyapalmer.com/sznd/cajun-pesto.html</loc>
     <lastmod>2026-11-14</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.katoyapalmer.com/sznd/gumbo.html</loc>
-    <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -308,6 +323,11 @@
   <url>
     <loc>https://www.katoyapalmer.com/sznd/fried-chicken.html</loc>
     <lastmod>2026-11-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.katoyapalmer.com/sznd/gumbo.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -354,20 +374,5 @@
     <loc>https://www.katoyapalmer.com/terms.html</loc>
     <lastmod>2026-11-16</lastmod>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.katoyapalmer.com/stories/the-illusion-of-the-level-up/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.katoyapalmer.com/stories/late-bloom/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.katoyapalmer.com/stories/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <priority>0.7</priority>
   </url>
 </urlset>
